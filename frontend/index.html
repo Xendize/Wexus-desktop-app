@@ -1,0 +1,450 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1014"><title>WEXUS Eclipse</title><style>
+:root{color-scheme:dark;--bg:#0b1014;--panel:#151e24;--line:#25323a;--muted:#91a4ac;--mint:#4ae8c1;--fg:#edf5f5}
+*{box-sizing:border-box}
+html,body{height:100%;width:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit}
+button{color:inherit;border:0;background:none;cursor:pointer}
+button:active{opacity:.7}
+svg.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+#app{display:flex;height:100vh;height:100dvh;overflow:hidden}
+
+/* ============ SIDEBAR ============ */
+.sidebar{width:238px;flex:0 0 238px;display:flex;flex-direction:column;background:#0e161b;border-right:1px solid var(--line);padding:24px 12px 16px}
+.brand{padding:0 12px 28px}
+.word{font-size:20px;font-weight:780;letter-spacing:4px;line-height:1}
+.word small{display:block;color:var(--muted);font-size:9px;letter-spacing:2.4px;font-weight:500;margin-top:4px}
+.nav{display:flex;flex-direction:column;gap:3px;flex:1 1 auto}
+.nav button{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;font-size:14px;color:#8da0a8;text-align:left;transition:background .15s,color .15s}
+.nav button:hover{background:#162127;color:#d3e3e6}
+.nav button.active{background:#15302b;color:var(--mint)}
+.nav .ico{width:21px;height:21px}
+.side-foot{border-top:1px solid var(--line);padding:14px 12px 0;margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:7px;border-radius:30px;background:#183830;color:var(--mint);padding:5px 12px;font-size:10px;font-weight:700;letter-spacing:1.1px}
+.pill.off{background:#2a2020;color:#e08f8f}
+.dot{width:6px;height:6px;background:currentColor;border-radius:50%;box-shadow:0 0 9px currentColor}
+
+/* ============ CONTENT ============ */
+.content{flex:1 1 0;min-width:0;overflow-y:auto;overflow-x:hidden;padding:22px 34px 40px;scrollbar-width:thin;scrollbar-color:#2b3a43 transparent}
+.content::-webkit-scrollbar{width:11px}
+.content::-webkit-scrollbar-thumb{background:#233138;border-radius:8px;border:3px solid var(--bg)}
+.content::-webkit-scrollbar-thumb:hover{background:#2f424c}
+main{max-width:900px;margin:0 auto}
+
+.top{display:flex;align-items:center;justify-content:flex-end;max-width:900px;margin:0 auto 16px}
+.top-word{display:none}
+.iconbtn{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:#141d22;color:#b9c9cd;transition:background .15s}
+.iconbtn:hover{background:#1b262d}
+
+/* ============ HERO ============ */
+.hero{position:relative;overflow:hidden;border:1px solid #26413d;border-radius:26px;background:radial-gradient(ellipse at 50% 40%,#1b3736 0%,#111d22 45%,#11191e 85%);text-align:center;padding:18px 20px 24px}
+.hero svg.device{width:100%;height:auto;max-height:250px;display:block;margin:auto}
+.pulse{animation:pulse 3s ease-in-out infinite;transform-origin:160px 82px}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+.hero h1{font-size:30px;margin:12px 0 2px;letter-spacing:-.7px}
+.muted{color:var(--muted);font-size:12px}
+.hero .muted{margin:0}
+
+/* ============ STATS / PANELS ============ */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat,.panel,.tile{border:1px solid #233138;background:var(--panel);border-radius:17px}
+.stat{padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.stat .ico{color:var(--mint);width:18px;height:18px;margin-bottom:3px}
+.stat b{font-size:18px;white-space:nowrap}
+.stat .muted{font-size:10px}
+.panel{padding:16px 18px;margin:13px 0}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.cap{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.big{font-size:31px;font-weight:750;letter-spacing:-1px}
+.big small{font-size:15px;color:var(--muted);font-weight:500;letter-spacing:0}
+.accent{color:var(--mint)}
+.bar{height:8px;display:flex;overflow:hidden;border-radius:9px;background:#29373f;margin:12px 0;gap:2px}
+.bar span{border-radius:4px;transition:width .3s}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:var(--muted)}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+
+.section{font-size:17px;margin:20px 0 10px;font-weight:690;letter-spacing:-.2px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{padding:16px 6px;text-align:center;display:flex;align-items:center;flex-direction:column;gap:8px;font-size:12px;color:#c7d7db;transition:border-color .15s,background .15s}
+.tile:hover{border-color:#315149;background:#182229}
+.tile .ico{color:var(--mint);width:24px;height:24px}
+
+.primary{background:var(--mint);color:#08251e;font-weight:750;border-radius:15px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:16px 0;transition:filter .15s}
+.primary:hover{filter:brightness(1.08)}
+main>.primary{max-width:320px;margin-left:auto;margin-right:auto}
+.banner{font-size:11px;line-height:1.5;color:var(--muted);text-align:center;margin:16px 0 0}
+
+/* ============ PAGES ============ */
+.page-title{font-size:33px;letter-spacing:-.9px;margin:0 0 3px;font-weight:730}
+.page-sub{margin:0 0 20px;color:var(--muted);font-size:13px}
+.search{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#151e24;border-radius:15px;padding:12px 14px;margin:15px 0;color:var(--muted);max-width:460px}
+.search input{background:none;outline:0;border:0;width:100%;color:var(--fg)}
+.crumb{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;margin:17px 0 8px}
+.crumb button{padding:0;color:var(--mint)}
+.crumb button:hover{text-decoration:underline}
+
+.file{display:flex;align-items:center;gap:12px;border-bottom:1px solid #233039;padding:13px 0;min-height:66px}
+.file:last-child{border-bottom:0}
+.file:hover .fname{color:var(--mint)}
+.ficon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#223337;color:var(--mint);flex:none}
+.ficon.alt{background:#242d3c;color:#8fb4e8}
+.fbody{flex:1;min-width:0;text-align:left;padding:0}
+.fname{font-size:14px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .15s}
+.meta{font-size:11px;color:var(--muted);margin-top:3px}
+.more{padding:8px 0 8px 6px;color:var(--muted)}
+.more:hover{color:var(--mint)}
+.tag{border:1px solid #315149;color:var(--mint);font-size:10px;border-radius:20px;padding:4px 9px;white-space:nowrap}
+
+.transfer{padding:16px 18px;margin:10px 0;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.transfer .bar{margin:12px 0 7px}
+.speed{font-size:32px;letter-spacing:-1px;font-weight:750}
+.speed small{font-size:13px;color:var(--muted);font-weight:500}
+
+.transfer-current{padding:17px 18px}
+.transfer-progress{height:7px;margin:16px 0 9px;background:#2b3b42;border-radius:10px;overflow:hidden}
+.transfer-progress span{display:block;height:100%;background:var(--mint);border-radius:10px;transition:width .15s}
+.transfer-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:420px}
+.transfer-details{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted)}
+.transfer-details b{color:var(--mint);font-size:12px}
+.volume-picker{position:relative;flex:none}
+.volume-trigger{display:flex;align-items:center;gap:9px;min-height:42px;padding:0 13px;border:1px solid var(--line);border-radius:13px;background:#141d22;color:var(--fg);font-size:12px;font-weight:600;transition:background .15s,border-color .15s;max-width:190px}
+.volume-trigger:hover,.volume-trigger[aria-expanded="true"]{background:#1b292e;border-color:#37665b}
+.volume-trigger>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.volume-trigger>.ico:first-child{color:var(--mint);width:16px;height:16px;flex:none}
+.volume-chevron{width:13px;height:13px;color:var(--muted);flex:none}
+.volume-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:35;min-width:190px;max-width:240px;padding:6px;background:#172329;border:1px solid #34464c;border-radius:14px;box-shadow:0 14px 34px #0009}
+.volume-option{display:flex;align-items:center;gap:10px;width:100%;padding:11px 10px;border-radius:9px;text-align:left;color:var(--muted);font-size:12px}
+.volume-option span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.volume-option>.ico{width:16px;height:16px;flex:none}
+.volume-option:hover,.volume-option.active{background:#203b35;color:var(--mint)}
+.volume-check{margin-left:auto}
+
+.settings{padding:3px 18px}
+.setting{display:flex;align-items:center;gap:13px;border-bottom:1px solid var(--line);padding:15px 0;width:100%;text-align:left}
+.setting:last-child{border-bottom:0}
+.setting:hover .desc b{color:var(--mint)}
+.setting>.ico:first-child{color:var(--mint)}
+.setting .desc{flex:1}
+.setting .ico:last-child{color:var(--muted);width:17px}
+.setting b{font-size:14px;transition:color .15s}
+
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+
+/* ============ MODAL ============ */
+.overlay{position:fixed;inset:0;background:#000a;backdrop-filter:blur(3px);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}
+.sheet{width:100%;max-width:440px;background:#182329;border:1px solid #34454c;border-radius:22px;padding:22px;max-height:calc(100dvh - 48px);overflow:auto;box-shadow:0 26px 70px #0009}
+.sheet h2{margin:0;font-size:20px;flex:1;min-width:0}
+.sheet input{width:100%;padding:12px 14px;background:#10181d;border:1px solid #36464d;border-radius:12px;color:#fff;outline:0;margin-bottom:4px}
+.sheet input:focus{border-color:#4ae8c1}
+.sheet button.option{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.sheet button.option:last-child{border-bottom:0}
+.sheet button.option:hover{color:var(--mint)}
+.sheet .danger-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border:1px solid #a84b55;border-radius:11px;background:#a83f4b;color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:background .15s,transform .15s}
+.sheet .danger-btn:hover{background:#bd4d59}
+.sheet .danger-btn:disabled{opacity:.55;cursor:default}
+.sheet .secondary-btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border:1px solid #40515a;border-radius:11px;background:#26343b;color:#dce7ea;font:inherit;cursor:pointer}
+.sheet .secondary-btn:hover{background:#304149}
+.delete-mark{width:42px;height:42px;border-radius:13px;background:#a83f4b22;border:1px solid #a84b5555;color:#e97882;display:grid;place-items:center;flex:none}
+
+
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#28483f;color:#e3fff6;border:1px solid #4f8978;border-radius:12px;padding:11px 18px;z-index:80;max-width:min(90vw,520px);width:max-content;font-size:13px;box-shadow:0 12px 30px #0007}
+
+/* ============ ПЛАНШЕТ / УЗКОЕ ОКНО ============ */
+@media(max-width:900px){
+  .sidebar{width:200px;flex-basis:200px}
+  .content{padding:18px 22px 32px}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ============ МОБИЛЬНЫЙ ФОЛБЭК ============ */
+@media(max-width:760px){
+  #app{flex-direction:column}
+  .content{order:1;padding:14px 16px 18px}
+  .sidebar{order:2;width:100%;flex:0 0 auto;flex-direction:row;border-right:0;border-top:1px solid #26343c;padding:0;background:#111a20}
+  .brand,.side-foot{display:none}
+  .nav{flex-direction:row;gap:0;padding:7px 8px 8px}
+  .nav button{flex:1;flex-direction:column;justify-content:center;gap:4px;font-size:10px;padding:6px 2px;border-radius:10px}
+  .nav button:hover{background:none}
+  .nav button.active{background:none}
+  .nav .ico{width:23px;height:23px}
+  .top{justify-content:space-between;margin-bottom:14px}
+  .top-word{display:block}
+  .page-title{font-size:28px}
+  .hero svg.device{max-height:170px}
+  .hero h1{font-size:26px}
+  .tiles{grid-template-columns:repeat(4,1fr);gap:8px}
+  .tile{padding:12px 3px;font-size:11px;gap:7px}
+  main>.primary{max-width:none}
+  .search{max-width:none}
+  .overlay{align-items:flex-end;padding:0}
+  .sheet{max-width:none;border-radius:24px 24px 0 0;padding:20px 20px 26px;box-shadow:none}
+  .toast{bottom:88px}
+}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+
+/* Ошибки операций: отдельная красная индикация */
+.file.operation-error{border-bottom-color:#63343a}
+.file.operation-error:hover .fname{color:#ff858d}
+.ficon.error-icon{background:rgba(220,65,78,.16);color:#ff6874}
+.error-text{color:#ff858d!important}
+.tag.error-tag{border-color:#713b42;background:rgba(220,65,78,.12);color:#ff858d}
+</style></head><body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/></symbol><symbol id="folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9H3z"/></symbol><symbol id="transfer" viewBox="0 0 24 24"><path d="M7 3v16m-4-4 4 4 4-4M17 21V5m-4 4 4-4 4 4"/></symbol><symbol id="drive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15h18m-14 3h.1m3 0h.1"/></symbol><symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0m-4 4h.01"/></symbol><symbol id="battery" viewBox="0 0 24 24"><rect x="2" y="6" width="18" height="12" rx="2"/><path d="M22 10v4M5 9v6m4-6v6m4-6v6"/></symbol><symbol id="speed" viewBox="0 0 24 24"><path d="M4 19a10 10 0 1 1 16 0M12 14l5-5"/><circle cx="12" cy="14" r="1"/></symbol><symbol id="image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-5 4 4 3-3 5 5"/></symbol><symbol id="video" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></symbol><symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v6h5M9 13h7m-7 4h7"/></symbol><symbol id="settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="#141d22"/><circle cx="15" cy="17" r="3" fill="#141d22"/></symbol><symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol><symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol><symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol><symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol><symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol><symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol><symbol id="play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8z"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 4 8 8 10 4-2 8-5 8-10V6zM9 12l2 2 4-5"/></symbol><symbol id="refresh" viewBox="0 0 24 24"><path d="M20 9a8 8 0 0 0-14-4L3 8m0-5v5h5m-4 7a8 8 0 0 0 14 4l3-3m0 5v-5h-5"/></symbol><symbol id="activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol><symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></symbol><symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</defs></svg>
+
+<div id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="brand"><div class="word">WEXUS<small>PERSONAL STORAGE</small></div></div>
+    <nav class="nav">
+      <button v-for="p in pages" :key="p.id" :class="{active:page===p.id}" @click="go(p.id)"><ic :n="p.i"></ic>{{p.n}}</button>
+    </nav>
+    <div class="side-foot">
+      <span class="pill" :class="{off:!connected}"><i class="dot"></i>{{connected?'WEXUS One · онлайн':'Не в сети'}}</span>
+    </div>
+  </aside>
+
+  <!-- ================= CONTENT ================= -->
+  <div class="content">
+    <header class="top">
+      <div class="word top-word">WEXUS<small>PERSONAL STORAGE</small></div>
+      <button class="iconbtn" aria-label="Настройки" @click="go('device')"><ic n="settings"></ic></button>
+    </header>
+
+    <main v-if="page==='home'">
+      <div class="hero">
+        <svg class="device" viewBox="0 0 320 164"><defs><radialGradient id="g"><stop offset="0" stop-color="#46dfbb" stop-opacity=".2"/><stop offset="1" stop-color="#46dfbb" stop-opacity="0"/></radialGradient><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#59686b"/><stop offset=".4" stop-color="#333f44"/><stop offset="1" stop-color="#172125"/></linearGradient></defs><ellipse cx="160" cy="82" rx="145" ry="80" fill="url(#g)"/><g class="pulse" fill="none" stroke="#4ae8c1" transform="rotate(-10 160 82)"><ellipse cx="160" cy="82" rx="135" ry="62" opacity=".15"/><ellipse cx="160" cy="82" rx="111" ry="49" opacity=".23"/><ellipse cx="160" cy="82" rx="93" ry="38" opacity=".33"/></g><g transform="translate(160 79) rotate(-13)"><ellipse cx="0" cy="51" rx="95" ry="14" fill="#000" opacity=".4"/><rect x="-86" y="-41" width="172" height="93" rx="16" fill="#10171b" stroke="#3e5153"/><rect x="-86" y="-49" width="172" height="93" rx="16" fill="url(#metal)" stroke="#718080" stroke-width=".8"/><path d="M-74-37H74M-74-33H74M-74 31H74M-74 35H74" stroke="#fff" opacity=".05"/><text x="0" y="0" fill="#e2e8e8" font-size="19" font-weight="700" letter-spacing="5" text-anchor="middle">WEXUS</text><text x="0" y="15" fill="#9aabad" font-size="6" letter-spacing="2" text-anchor="middle">WIRELESS SOLID STATE DRIVE</text><rect x="63" y="31" width="9" height="3" rx="1.5" fill="#4ae8c1"/><rect x="-13" y="46" width="26" height="4" rx="2" fill="#04090b"/></g></svg>
+        <span class="pill"><i class="dot"></i> {{connected?'ПОДКЛЮЧЕНО':'НЕ В СЕТИ'}}</span>
+        <h1>WEXUS One</h1>
+        <p class="muted">Ваше личное хранилище</p>
+      </div>
+
+      <div class="stats"><div class="stat" v-for="s in stats"><ic :n="s.i"></ic><span class="muted">{{s.n}}</span><b>{{s.v}}</b></div></div>
+
+      <div class="panel" v-for="(item,index) in homeStorages" :key="item.id">
+        <div class="row between"><span class="cap">{{index===0?'WEXUS — данные':item.name}}</span><span class="muted">{{item.totalLabel}}</span></div>
+        <div class="row between" style="margin-top:3px"><span class="big">{{item.usedLabel}}</span><span class="accent" style="font-size:12px">{{item.freeLabel}} свободно</span></div>
+        <div class="bar"><span :style="{width:item.percent+'%',background:'#4ae8c1'}"></span></div>
+        <div class="legend"><span><i style="background:#4ae8c1"></i>Занято</span><span><i style="background:#2b3a43"></i>Свободно</span></div>
+      </div>
+      <div v-if="connected && !homeStorages.length" class="panel empty">Получение информации о накопителях…</div>
+
+      <div class="section">Быстрый доступ</div>
+      <div class="tiles"><button class="tile" v-for="c in categories" @click="openCategory(c)"><ic :n="c.i"></ic>{{c.n}}</button></div>
+
+      <button class="primary" @click="show('upload')"><ic n="upload"></ic>Загрузить файлы</button>
+      <div class="banner">{{connected ? "Данные получены с WEXUS One" : "Подключите устройство к Wi-Fi WEXUS"}}</div>
+    </main>
+
+    <main v-if="page==='files'">
+      <div class="page-title">Мои файлы</div>
+      <p class="page-sub">WEXUS One · {{storage.freeLabel}} свободно</p>
+      <div class="search"><ic n="search"></ic><input v-model="search" placeholder="Поиск файлов"/></div>
+      <div class="row between" style="margin-bottom:12px;gap:8px">
+        <div class="crumb"><button @click="navigateRoot">WEXUS</button><ic n="right" style="width:13px;height:13px"></ic>{{dir||'Все файлы'}}</div>
+        <div class="volume-picker">
+          <button class="volume-trigger" @click="volumeMenu=!volumeMenu" :aria-expanded="volumeMenu">
+            <ic n="drive"></ic><span>{{currentVolumeName}}</span><ic n="chevron-down" class="volume-chevron"></ic>
+          </button>
+          <div v-if="volumeMenu" class="volume-menu">
+            <button v-for="v in volumes" :key="v.id" class="volume-option" :class="{active:selectedVolume===v.id}" @click="selectVolume(v.id)">
+              <ic n="drive"></ic><span>{{v.name}}</span><ic v-if="selectedVolume===v.id" n="check" class="volume-check"></ic>
+            </button>
+          </div>
+        </div>
+        <button class="iconbtn" @click="newName='';show('folder')"><ic n="plus"></ic></button>
+      </div>
+      <button v-if="dir" class="option" style="margin-bottom:10px" @click="goUp"><ic n="left"></ic>Назад</button>
+      <div class="panel" style="padding:3px 18px">
+        <div v-if="loading" class="empty">Загрузка содержимого…</div>
+        <div v-else-if="!filtered.length" class="empty">{{connected?'Папка пуста':'Нет соединения с устройством'}}</div>
+        <div class="file" v-for="f in filtered" :key="f.id">
+          <div class="ficon" :class="{alt:f.i!=='folder'}"><ic :n="f.i"></ic></div>
+          <button class="fbody" @click="openFile(f)"><div class="fname">{{f.n}}</div><div class="meta">{{f.m}}</div></button>
+          <button class="more" @click="selected=f;show('file')"><ic n="more"></ic></button>
+        </div>
+      </div>
+      <button class="primary" @click="show('upload')" :disabled="!connected"><ic n="upload"></ic>Загрузить файлы</button>
+      <div class="banner">Содержимое выбранного хранилища на устройстве</div>
+    </main>
+
+    <main v-if="page==='transfers'">
+      <div class="page-title">Передачи</div>
+      <p class="page-sub">История загрузок и скачиваний</p>
+      <div class="panel">
+        <div class="row between"><span class="cap">Состояние соединения</span><span class="tag">{{connected?'Подключено':'Нет соединения'}}</span></div>
+        <div class="speed accent" style="font-size:22px">{{connected?'Готово к передаче':'Ожидание подключения'}}</div>
+        <p class="muted">Передача выполняется напрямую между компьютером и WEXUS One.</p>
+      </div>
+      <div class="section">Текущие операции</div>
+      <div class="panel transfer-current">
+        <div v-if="!transfer.active" class="empty">Сейчас нет активных передач</div>
+        <template v-else>
+          <div class="row between">
+            <div class="row" style="min-width:0">
+              <div class="ficon"><ic n="upload"></ic></div>
+              <div style="min-width:0">
+                <div class="fname">{{transfer.error?'Ошибка передачи':transfer.done?'Передача завершена':'Загрузка файла'}}</div>
+                <div class="meta transfer-name">{{transfer.name || 'Подготовка файла…'}}</div>
+              </div>
+            </div>
+            <span class="tag">{{transfer.error?'Ошибка':transfer.done?'Готово':'Выполняется'}}</span>
+          </div>
+          <div class="transfer-progress"><span :style="{width:transferPercent+'%'}"></span></div>
+          <div class="transfer-details">
+            <span>{{formatBytes(transfer.sent)}} из {{formatBytes(transfer.total)}}</span>
+            <b>{{transfer.error?'Не удалось загрузить':transfer.done?'Завершено':formatRate(transfer.speed)}}</b>
+          </div>
+        </template>
+      </div>
+      <div class="section">Завершённые операции</div>
+      <div class="panel" style="padding:3px 18px">
+        <div v-if="!finished.length" class="empty">Завершённых передач пока нет</div>
+        <div class="file" v-for="(f,index) in finished" :key="index" :class="{'operation-error':f.error}">
+          <div class="ficon" :class="{'error-icon':f.error}"><ic :n="f.i"></ic></div>
+          <div style="flex:1"><div class="fname" :class="{'error-text':f.error}">{{f.n}}</div><div class="meta" :class="{'error-text':f.error}">{{f.m}}</div></div>
+          <span class="tag" :class="{'error-tag':f.error}">{{f.error?'Ошибка':'Готово'}}</span>
+        </div>
+      </div>
+      <div class="banner">История операций текущего сеанса</div>
+    </main>
+
+    <main v-if="page==='device'">
+      <div class="page-title">Устройство</div>
+      <p class="page-sub">Подключение и состояние WEXUS</p>
+      <div class="panel">
+        <div class="row">
+          <div class="ficon" style="width:55px;height:55px"><ic n="drive" style="width:30px;height:30px"></ic></div>
+          <div style="flex:1"><b style="font-size:18px">WEXUS One</b><div class="muted">{{serverAddress}}</div></div>
+          <span class="tag">{{connected?'В сети':'Офлайн'}}</span>
+        </div>
+        <div class="row between muted" style="margin-top:12px"><span>Выбранное хранилище</span><span class="accent">{{currentVolumeName}}</span></div>
+        <div class="row between muted"><span>Общий объём</span><span>{{storage.totalLabel}}</span></div>
+        <div class="row between muted"><span>Свободно</span><span>{{storage.freeLabel}}</span></div>
+      </div>
+      <div class="section">Подключение</div>
+      <div class="panel settings">
+        <div class="setting"><ic n="wifi"></ic><span class="desc"><b>Локальная сеть Wi-Fi</b><div class="meta">Подключитесь к сети WEXUS One</div></span></div>
+        <div class="setting"><ic n="activity"></ic><span class="desc"><b>Проверка доступности</b><div class="meta">{{connectionMessage}}</div></span></div>
+        <div class="setting"><ic n="info"></ic><span class="desc"><b>API сервера</b><div class="meta">HTTP · /api/v1</div></span></div>
+      </div>
+      <button class="primary" @click="refreshConnection"><ic n="refresh"></ic>Проверить подключение</button>
+      <div class="banner">Показаны только параметры, которые предоставляет сервер устройства</div>
+    </main>
+  </div>
+
+  <!-- ================= MODAL ================= -->
+  <div class="overlay" v-if="modal" @click.self="modal=''"><div class="sheet">
+    <div class="row between" style="margin-bottom:12px">
+      <h2>{{modal==='deleteConfirm'?'Подтверждение удаления':modal==='rename'?'Переименование':modal==='upload'?'Загрузка файлов':modal==='folder'?'Новая папка':modal==='file'?selected.n:modal==='setting'?selectedSetting.n:'Просмотр файла'}}</h2>
+      <button class="iconbtn" @click="modal=''"><ic n="close"></ic></button>
+    </div>
+    <template v-if="modal==='deleteConfirm'">
+      <div class="row" style="align-items:flex-start;gap:14px;margin:8px 0 22px">
+        <div class="delete-mark"><ic n="close"></ic></div>
+        <div style="min-width:0">
+          <div style="font-size:16px;font-weight:600;margin-bottom:7px">Удалить {{selected.dir?'папку':'файл'}}?</div>
+          <p class="muted" style="margin:0;overflow-wrap:anywhere">{{selected.n}}</p>
+          <p class="muted" style="font-size:12px;margin:9px 0 0">Объект будет удалён с устройства WEXUS.</p>
+        </div>
+      </div>
+      <div class="row" style="justify-content:flex-end;gap:10px">
+        <button class="secondary-btn" @click="modal='file'" :disabled="busy">Отмена</button>
+        <button class="danger-btn" @click="removeFile" :disabled="busy"><ic n="close"></ic>{{busy?'Удаление…':'Удалить'}}</button>
+      </div>
+    </template>
+    <template v-else-if="modal==='rename'">
+      <div class="row" style="align-items:flex-start;gap:14px;margin:8px 0 22px">
+        <div class="delete-mark" style="background:#4ae8c122;border-color:#4ae8c155;color:var(--mint)"><ic n="more"></ic></div>
+        <div style="min-width:0;flex:1">
+          <div style="font-size:16px;font-weight:600;margin-bottom:7px">Новое имя {{selected.dir?'папки':'файла'}}</div>
+          <input v-model="newName" placeholder="Введите новое имя" maxlength="255" @keyup.enter="saveRename" :disabled="busy">
+          <p class="muted" style="font-size:12px;margin:9px 0 0">Расширение файла можно оставить без изменений.</p>
+        </div>
+      </div>
+      <div class="row" style="justify-content:flex-end;gap:10px">
+        <button class="secondary-btn" @click="modal='file'" :disabled="busy">Отмена</button>
+        <button class="primary" @click="saveRename" :disabled="busy || !newName.trim()">{{busy?'Сохранение…':'Сохранить'}}</button>
+      </div>
+    </template>
+    <template v-else-if="modal==='upload'">
+      <p class="muted">Выберите файл на компьютере. Он будет передан в текущую папку WEXUS One.</p>
+      <button class="option" @click="uploadFile" :disabled="busy"><ic n="upload"></ic>{{busy?'Загрузка…':'Выбрать файл и загрузить'}}</button>
+    </template>
+    <template v-else-if="modal==='folder'">
+      <input v-model="newName" placeholder="Название папки" @keyup.enter="createFolder">
+      <button class="primary" @click="createFolder" :disabled="busy">Создать папку</button>
+    </template>
+    <template v-else-if="modal==='file'">
+      <p class="muted">{{selected.n}} · {{selected.m}}</p>
+      <button class="option" @click="downloadSelected" :disabled="busy"><ic n="download"></ic>{{selected.dir?'Скачать папку архивом':'Скачать на компьютер'}}</button>
+      <button class="option" @click="renameSelected" :disabled="busy"><ic n="more"></ic>Переименовать</button>
+      <button class="option" @click="requestDelete" :disabled="busy"><ic n="close"></ic>Удалить с устройства</button>
+    </template>
+    <template v-else-if="modal==='setting'">
+      <p class="muted">{{selectedSetting.m}}</p>
+      <div class="panel">{{selectedSetting.detail}}</div>
+      <button class="primary" @click="modal=''">Готово</button>
+    </template>
+    <template v-else>
+      <p class="muted">{{selected.n}} · {{selected.m}}</p>
+      <div class="panel" style="text-align:center;padding:30px"><ic :n="selected.i" style="width:48px;height:48px;color:var(--mint)"></ic><p>Демонстрационный предпросмотр</p></div>
+    </template>
+  </div></div>
+
+  <div v-if="toast" class="toast">{{toast}}</div>
+</div>
+
+<script src="/vue.global.js"></script>
+<script>if(!window.Vue){document.write('<script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"><\/script>')}</script>
+<script>
+const {createApp,ref,computed,onMounted}=Vue;
+const api=window.go?.main?.App;
+const app=createApp({setup(){
+  const page=ref('home'),connected=ref(false),dir=ref(''),search=ref(''),modal=ref(''),toast=ref(''),newName=ref(''),selected=ref({}),selectedSetting=ref({}),busy=ref(false),loading=ref(false);
+  const transfer=ref({active:false,name:'',sent:0,total:0,speed:0,done:false,error:''});const volumeMenu=ref(false);let transferTimer;
+  const volumes=ref([]),selectedVolume=ref('internal'),files=ref([]),finished=ref([]),categoryFilter=ref(''),connectionMessage=ref('Проверка не выполнялась');
+  const storageRaw=ref({total:0,free:0}),homeStorages=ref([]);let timer,volumePollTimer,refreshingVolumes=false;
+  const serverAddress='192.168.50.1';
+  const pages=[{id:'home',n:'Главная',i:'home'},{id:'files',n:'Файлы',i:'folder'},{id:'transfers',n:'Передачи',i:'transfer'},{id:'device',n:'Устройство',i:'drive'}];
+  const categories=[{n:'Фото',i:'image',d:'image'},{n:'Видео',i:'video',d:'video'},{n:'Документы',i:'doc',d:'doc'},{n:'Файлы',i:'folder',d:''}];
+  function formatRate(value){return formatBytes(value)+'/с'}
+  const transferPercent=computed(()=>transfer.value.total>0?Math.min(100,Math.round(transfer.value.sent/transfer.value.total*100)):0);
+  function formatBytes(value){if(!value)return '0 Б';const units=['Б','КБ','МБ','ГБ','ТБ'];let n=value,i=0;while(n>=1024&&i<units.length-1){n/=1024;i++}return `${n.toFixed(i===0?0:1)} ${units[i]}`}
+  const storage=computed(()=>{const total=Number(storageRaw.value.total)||0,free=Number(storageRaw.value.free)||0,used=Math.max(0,total-free);return {totalLabel:formatBytes(total),freeLabel:formatBytes(free),usedLabel:formatBytes(used),percent:total?Math.min(100,Math.round(used/total*100)):0}});
+  const currentVolumeName=computed(()=>volumes.value.find(v=>v.id===selectedVolume.value)?.name||'—');
+  const stats=computed(()=>[{n:'Соединение',v:connected.value?'Подключено':'Нет связи',i:'wifi'},{n:'Занято',v:storage.value.usedLabel,i:'drive'},{n:'Свободно',v:storage.value.freeLabel,i:'activity'}]);
+  const filtered=computed(()=>files.value.filter(f=>(!categoryFilter.value||f.i===categoryFilter.value)&&f.n.toLowerCase().includes(search.value.toLowerCase())));
+  function notify(message){toast.value=message;clearTimeout(timer);timer=setTimeout(()=>toast.value='',3200)}
+  function go(p){page.value=p;if(p==='files'){dir.value='';search.value='';categoryFilter.value='';loadFiles()}document.querySelector('.content')?.scrollTo(0,0)}
+  function show(m){if(m==='upload'){uploadFile();return}modal.value=m}
+  function iconFor(name,isDir){if(isDir)return 'folder';const ext=name.split('.').pop().toLowerCase();if(['jpg','jpeg','png','gif','webp','bmp'].includes(ext))return 'image';if(['mp4','mov','mkv','avi','webm'].includes(ext))return 'video';return 'doc'}
+  function toStorageCard(volume,info){const total=Number(info?.total)||0,free=Number(info?.free)||0,used=Math.max(0,total-free);return{id:volume.id,name:volume.name,totalLabel:formatBytes(total),freeLabel:formatBytes(free),usedLabel:formatBytes(used),percent:total?Math.min(100,Math.round(used/total*100)):0}}
+  async function refreshVolumesAndStorage(){if(!api||refreshingVolumes)return false;refreshingVolumes=true;try{let latest=await api.GetVolumes();latest=Array.isArray(latest)?latest.slice():[];const isInternal=v=>String(v.id||'').toLowerCase()==='internal'||/radxa|internal|внутрен/i.test(String(v.name||''));latest.sort((a,b)=>Number(isInternal(b))-Number(isInternal(a)));const previous=volumes.value.map(v=>v.id).join('|');volumes.value=latest;const current=latest.map(v=>v.id).join('|');if(!latest.some(v=>v.id===selectedVolume.value))selectedVolume.value=latest[0]?.id||'internal';const infos=await Promise.all(latest.map(async v=>{try{return await api.GetStorage(v.id)}catch(e){return null}}));homeStorages.value=latest.map((v,i)=>toStorageCard(v,infos[i]));if(selectedVolume.value){const selectedIndex=latest.findIndex(v=>v.id===selectedVolume.value);if(selectedIndex>=0&&infos[selectedIndex])storageRaw.value=infos[selectedIndex]}return previous!==current}catch(e){throw e}finally{refreshingVolumes=false}}
+  async function loadStorage(){if(!api||!selectedVolume.value)return;try{storageRaw.value=await api.GetStorage(selectedVolume.value)}catch(e){storageRaw.value={total:0,free:0};connectionMessage.value=String(e)}}
+  async function loadFiles(){if(!api||!connected.value)return;loading.value=true;try{const result=await api.GetFiles(selectedVolume.value,dir.value);files.value=(result||[]).map(entry=>({id:entry.name,p:dir.value?`${dir.value}/${entry.name}`:entry.name,n:entry.name,i:iconFor(entry.name,entry.dir),dir:entry.dir,m:entry.dir?'Папка':`${formatBytes(entry.size)} · ${entry.modified?new Date(entry.modified).toLocaleString():''}`}));}catch(e){notify('Не удалось получить список файлов: '+e)}finally{loading.value=false}}
+  async function refreshConnection(){if(!api){connected.value=false;connectionMessage.value='Не найден интерфейс Wails';return}try{const result=await api.TestConnection();connected.value=!!result.connected;connectionMessage.value=result.message||'';if(connected.value){await refreshVolumesAndStorage();await Promise.all([loadFiles(),loadStorage()])}else{files.value=[];storageRaw.value={total:0,free:0};homeStorages.value=[];volumes.value=[]}}catch(e){connected.value=false;connectionMessage.value=String(e);files.value=[];storageRaw.value={total:0,free:0};homeStorages.value=[];volumes.value=[]}}
+  async function selectVolume(id){selectedVolume.value=id;volumeMenu.value=false;await changeVolume()}
+  async function changeVolume(){dir.value='';categoryFilter.value='';await Promise.all([loadFiles(),loadStorage()])}
+  async function navigateRoot(){dir.value='';categoryFilter.value='';await loadFiles()}
+  async function goUp(){const parts=dir.value.split('/').filter(Boolean);parts.pop();dir.value=parts.join('/');categoryFilter.value='';await loadFiles()}
+  async function openCategory(c){page.value='files';dir.value='';search.value='';categoryFilter.value=c.d;document.querySelector('.content')?.scrollTo(0,0);await loadFiles()}
+  async function openFile(file){if(file.dir){dir.value=file.p;search.value='';categoryFilter.value='';await loadFiles()}else{selected.value=file;show('file')}}
+  async function createFolder(){const name=newName.value.trim();if(!name||busy.value)return;busy.value=true;try{const remotePath=dir.value?`${dir.value}/${name}`:name;await api.CreateDirectory(selectedVolume.value,remotePath);modal.value='';newName.value='';notify('Папка создана');await loadFiles()}catch(e){notify('Не удалось создать папку: '+e)}finally{busy.value=false}}
+  function renameSelected(){if(!selected.value.p||busy.value)return;newName.value=selected.value.n;modal.value='rename'}
+  async function saveRename(){if(!selected.value.p||busy.value)return;const name=newName.value.trim();if(!name){notify('Введите новое имя');return}if(name===selected.value.n){modal.value='file';return}if(/[\\\\/:*?"<>|]/.test(name)){notify('Имя содержит недопустимые символы');return}const parent=selected.value.p.includes('/')?selected.value.p.slice(0,selected.value.p.lastIndexOf('/')):'';const destination=parent?`${parent}/${name}`:name;busy.value=true;try{await api.MovePath(selectedVolume.value,selected.value.p,destination);selected.value={...selected.value,n:name,p:destination};modal.value='';notify('Объект переименован');await loadFiles()}catch(e){notify('Не удалось переименовать объект: '+e)}finally{busy.value=false}}
+  function requestDelete(){if(!selected.value.p||busy.value)return;modal.value='deleteConfirm'}
+  async function removeFile(){if(!selected.value.p||busy.value)return;busy.value=true;try{await api.DeletePath(selectedVolume.value,selected.value.p,!!selected.value.dir);finished.value.unshift({n:selected.value.n,m:'Удалено с устройства',i:'close'});modal.value='';notify('Объект удалён');await loadFiles();await loadStorage()}catch(e){notify('Не удалось удалить объект: '+e)}finally{busy.value=false}}
+  async function uploadFile(){if(busy.value)return;busy.value=true;modal.value='';transfer.value={active:true,name:'Подготовка загрузки…',sent:0,total:0,speed:0,done:false,error:'',direction:'upload'};try{const name=await api.UploadFile(selectedVolume.value,dir.value);if(name){if(transfer.value.active){finished.value.unshift({n:name,m:'Загружено на устройство',i:'upload'});transfer.value.active=false}notify('Файл загружен: '+name);await loadFiles();await loadStorage()}else{transfer.value.active=false}}catch(e){transfer.value.active=false;finished.value.unshift({n:transfer.value.name||'Загрузка файла',m:'Ошибка: '+e,i:'close',error:true});notify('Ошибка загрузки: '+e)}finally{busy.value=false}}
+  async function downloadSelected(){if(!selected.value.p||busy.value)return;const item={...selected.value};busy.value=true;modal.value='';transfer.value={active:true,name:item.n,sent:0,total:0,speed:0,done:false,error:'',direction:'download'};try{const local=item.dir?await api.DownloadDirectory(selectedVolume.value,item.p):await api.DownloadFile(selectedVolume.value,item.p);if(local){if(transfer.value.active)finished.value.unshift({n:item.dir?item.n+'.zip':item.n,m:item.dir?'Папка скачана архивом':'Скачано на компьютер',i:'download'});notify(item.dir?'Архив папки сохранён на компьютер':'Файл сохранён на компьютер')}}catch(e){finished.value.unshift({n:item.n,m:'Ошибка скачивания: '+e,i:'close',error:true});notify('Ошибка скачивания: '+e)}finally{transfer.value.active=false;busy.value=false}}
+  onMounted(()=>{refreshConnection();volumePollTimer=setInterval(async()=>{if(!api)return;try{const changed=await refreshVolumesAndStorage();if(!connected.value)connected.value=true;if(changed){if(!volumes.value.some(v=>v.id===selectedVolume.value))selectedVolume.value=volumes.value[0]?.id||'internal';if(page.value==='files')await Promise.all([loadFiles(),loadStorage()])}}catch(e){connected.value=false;connectionMessage.value=String(e);homeStorages.value=[];volumes.value=[]}},3000);if(window.runtime?.EventsOn){window.runtime.EventsOn('transfer-progress',(p)=>{const current={...transfer.value,name:p.name||transfer.value.name||'Передача файла',sent:p.sent||0,total:p.total||0,speed:p.speed||0,direction:transfer.value.direction||p.direction||'upload'};if(p.error){finished.value.unshift({n:current.name,m:'Ошибка передачи: '+p.error,i:'close',error:true});transfer.value={...current,active:false,done:true,error:p.error};return}if(p.done){if(transfer.value.active)finished.value.unshift({n:current.name,m:current.direction==='download'?'Скачано на компьютер':'Загружено на устройство',i:current.direction==='download'?'download':'upload'});transfer.value={...current,active:false,done:true};return}transfer.value={...current,active:true,done:false,error:''}})}});
+  return {page,connected,dir,search,modal,toast,newName,selected,selectedSetting,busy,loading,pages,categories,stats,filtered,finished,volumes,selectedVolume,storage,homeStorages,connectionMessage,serverAddress,currentVolumeName,transfer,transferPercent,formatBytes,formatRate,volumeMenu,selectVolume,go,show,notify,openFile,openCategory,createFolder,renameSelected,saveRename,requestDelete,removeFile,uploadFile,downloadSelected,refreshConnection,changeVolume,navigateRoot,goUp};
+}});
+app.component('ic',{props:['n'],template:"<svg class='ico' aria-hidden='true'><use :href=\"'#'+n\"></use></svg>"});
+app.mount('#app');
+</script></body></html>
